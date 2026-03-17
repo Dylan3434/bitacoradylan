@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="img/favicon.ico"><title>Bitácora Digital — Dylan Ayuso</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DOAP · BITÁCORA</a>
+  <ul class="nav-links">
+    <li><a href="#practicas">Prácticas</a></li>
+    <li><a href="#adas">ADAs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+
+ <div class="hero-bg-slider">
+  <div class="hero-bg-slide active" style="background-image:url('img/hero1.png')"></div>
+  <div class="hero-bg-slide"        style="background-image:url('img/hero2.png')"></div>
+  <div class="hero-bg-slide"        style="background-image:url('img/hero3.png')"></div>
+</div>
+
+  <!-- Overlay oscuro para contraste del texto -->
+  <div class="hero-overlay"></div>
+
+  <!-- Puntos de navegación -->
+  <div class="hero-slider-dots">
+    <span class="hero-dot active" onclick="irHeroSlide(0)"></span>
+    <span class="hero-dot"        onclick="irHeroSlide(1)"></span>
+    <span class="hero-dot"        onclick="irHeroSlide(2)"></span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">TICS IV · 6to Semestre · Bitácora Digital</div>
+    <h1 class="hero-nombre">
+      Dylan Omar<br>
+      <span>Ayuso Peraza</span>
+    </h1>
+    <p class="hero-desc">
+      Carpeta de evidencias del submódulo de Diseño Web.<br>
+      Prácticas de clase, ADAs y evolución técnica documentadas.<br>
+      COBAY Plantel Santa Rosa · TSU David Fernando Chi Haas
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">8</span>
+        <span class="hero-stat-label">Prácticas</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4</span>
+        <span class="hero-stat-label">ADAs</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- PRÁCTICAS -->
+<section id="practicas">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">// ejemplos de clase</div>
+      <h2 class="section-title">Prácticas</h2>
+    </div>
+    <div class="practicas-grid" id="practicas-grid"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ADAs -->
+<section id="adas">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">// actividades de aprendizaje</div>
+      <h2 class="section-title">ADAs</h2>
+    </div>
+    <div class="adas-grid" id="adas-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dylan Omar Ayuso Peraza · COBAY Plantel Santa Rosa · 2025</p>
+  <p>TICS IV · Diseño Web · <span>6to Semestre</span></p>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   DATOS — PRÁCTICAS
+   Para agregar tus fotos reales:
+   Cambia "foto1-p1.jpg" por la ruta/nombre
+   de tu imagen. Ej: "imagenes/practica1-a.jpg"
+   ══════════════════════════════════════════ */
+const practicas = [
+  {
+    num: "P.01",
+    titulo: "Estructura básica en HTML",
+    subtitulo: "Fundamentos del lenguaje de marcado",
+    tags: ["html"],
+    foto1: "foto1-p1.jpg",
+    foto2: "foto2-p1.jpg",
+    objetivo: "Comprender la estructura básica de un documento HTML: DOCTYPE, html, head y body. Crear la primera página web desde cero utilizando etiquetas fundamentales como títulos, párrafos y comentarios.",
+    dificultad: "Entender la diferencia entre etiquetas de apertura y cierre fue el primer reto. Olvidar cerrar alguna etiqueta generaba resultados inesperados y era difícil identificar dónde estaba el error.",
+    aprendizaje: "Aprendí que todo documento HTML tiene una jerarquía clara y que respetar la estructura base es fundamental. Entender el DOCTYPE y el uso correcto de head y body me permitió construir páginas más complejas sin perderme.",
+    url: "#https://ejemplo1-dylanayuso.netlify.app/"
+  },
+  {
+    num: "P.02",
+    titulo: "Listas, tablas e imágenes",
+    subtitulo: "Organización visual de contenido",
+    tags: ["html"],
+    foto1: "foto1-p2.jpg",
+    foto2: "foto2-p2.jpg",
+    objetivo: "Practicar el uso de listas ordenadas (ol) y desordenadas (ul), crear tablas con encabezados y datos, e insertar imágenes con los atributos alt y src correctamente.",
+    dificultad: "El manejo de colspan y rowspan en tablas fue confuso al principio. También tuve problemas con imágenes que no cargaban por rutas incorrectas o nombres de archivo mal escritos.",
+    aprendizaje: "Las tablas tienen más etiquetas de las que parecen: thead, tbody, tr, th y td. Aprendí que el atributo alt no es opcional, tiene un papel clave en accesibilidad y SEO.",
+    url: "#"
+  },
+  {
+    num: "P.03",
+    titulo: "Vínculos internos y externos",
+    subtitulo: "Navegación entre páginas y recursos",
+    tags: ["html"],
+    foto1: "foto1-p3.jpg",
+    foto2: "foto2-p3.jpg",
+    objetivo: "Crear hipervínculos hacia otras páginas del mismo sitio, hacia URLs externas y hacia secciones dentro de la misma página utilizando anclas con atributo id.",
+    dificultad: "Diferenciar cuándo usar rutas relativas y cuándo absolutas fue complicado. Los enlaces que fallaban por errores de mayúsculas en los nombres de archivo fueron frustrantes de depurar.",
+    aprendizaje: "Entendí la diferencia entre rutas relativas y absolutas. Aprendí que target='_blank' abre enlaces en una pestaña nueva y que las anclas permiten navegar a secciones específicas dentro de la misma página.",
+    url: "#"
+  },
+  {
+    num: "P.04",
+    titulo: "Elementos embebidos",
+    subtitulo: "Applets, mapas, presentaciones y videos",
+    tags: ["html"],
+    foto1: "foto1-p4.jpg",
+    foto2: "foto2-p4.jpg",
+    objetivo: "Insertar elementos multimedia en páginas web: videos de YouTube con iframe, mapas de Google Maps embebidos, presentaciones externas y otros recursos de terceros.",
+    dificultad: "Ajustar el tamaño del iframe para que se adaptara bien a diferentes pantallas sin desbordarse del contenedor fue el mayor reto. El atributo allowfullscreen también generó confusión.",
+    aprendizaje: "Los iframes son ventanas dentro de la página que permiten mostrar contenido externo. La mayoría de servicios web ya proveen un código de inserción listo que solo hay que personalizar.",
+    url: "#"
+  },
+  {
+    num: "P.05",
+    titulo: "Introducción a CSS y herencia",
+    subtitulo: "Estilos, selectores y cascada",
+    tags: ["html", "css"],
+    foto1: "foto1-p5.jpg",
+    foto2: "foto2-p5.jpg",
+    objetivo: "Aplicar estilos básicos con CSS: colores, fuentes, márgenes, rellenos y bordes. Comprender la herencia, la cascada y la especificidad de selectores (etiqueta, clase, ID).",
+    dificultad: "La especificidad de CSS fue lo más confuso: entender por qué un estilo sobreescribía a otro dependiendo del tipo de selector. El modelo de caja (box model) también tomó tiempo asimilar correctamente.",
+    aprendizaje: "CSS tiene su propia lógica: la cascada y la herencia hacen que los estilos se propaguen de padres a hijos. Aprendí a usar las DevTools del navegador para inspeccionar y depurar estilos en tiempo real.",
+    url: "#"
+  },
+  {
+    num: "P.06",
+    titulo: "JavaScript básico — menú desplegable",
+    subtitulo: "Interactividad y manipulación del DOM",
+    tags: ["html", "css", "js"],
+    foto1: "foto1-p6.jpg",
+    foto2: "foto2-p6.jpg",
+    objetivo: "Crear un menú de navegación con submenús desplegables usando JavaScript. Manipular clases CSS con JS para mostrar y ocultar elementos en respuesta a eventos del usuario.",
+    dificultad: "Seleccionar los elementos correctos del DOM con querySelector y comprender el flujo de eventos fue complicado al inicio. Los errores en consola eran difíciles de interpretar sin experiencia previa.",
+    aprendizaje: "JavaScript conecta HTML y CSS para dar vida a la página. El DOM es el puente entre el código y lo que el usuario ve, y classList.toggle() es una herramienta muy poderosa para controlar el estado visual.",
+    url: "#"
+  },
+  {
+    num: "P.07",
+    titulo: "Diseño responsivo",
+    subtitulo: "Media queries y layouts flexibles",
+    tags: ["html", "css", "design"],
+    foto1: "foto1-p7.jpg",
+    foto2: "foto2-p7.jpg",
+    objetivo: "Crear páginas que se adapten correctamente a pantallas de escritorio, tablet y móvil usando media queries, Flexbox y unidades relativas como %, vw y em.",
+    dificultad: "Definir los breakpoints correctos y detectar en qué punto exacto el layout se rompía fue frustrante. Flexbox tiene muchas propiedades y era fácil confundir flex-direction, justify-content y align-items.",
+    aprendizaje: "Mobile-first es la mejor estrategia de diseño responsivo. Aprendí a pensar el diseño como algo fluido y no fijo. Flexbox simplifica enormemente la alineación y distribución de elementos en pantalla.",
+    url: "#"
+  },
+  {
+    num: "P.08",
+    titulo: "Sitio web completo con diseño responsivo",
+    subtitulo: "Proyecto integrador de todos los temas",
+    tags: ["html", "css", "js", "design"],
+    foto1: "foto1-p8.jpg",
+    foto2: "foto2-p8.jpg",
+    objetivo: "Desarrollar un sitio web multi-página completamente responsivo aplicando todos los conocimientos del submódulo: estructura HTML semántica, estilos CSS organizados, interactividad con JavaScript y diseño adaptable.",
+    dificultad: "Integrar todo en un solo proyecto sin que los estilos entraran en conflicto fue el reto principal. Organizar los archivos de forma coherente desde el principio también requirió planificación previa.",
+    aprendizaje: "Ver un proyecto completo funcionando fue la mayor recompensa del semestre. La organización del código desde el inicio ahorra mucho tiempo y previene errores difíciles de rastrear al final del proyecto.",
+    url: "#"
+  }
+];
+
+/* ══════════════════════════════════════════
+   DATOS — ADAs
+   Cambia las fotos y el href de "Ver sitio"
+   por la URL real de cada proyecto entregado
+   ══════════════════════════════════════════ */
+const adas = [
+  {
+    num: "ADA.01",
+    titulo: "Sitio Web Interdisciplinario",
+    subtitulo: "Proyecto PAEC · Página institucional",
+    tags: ["html", "css"],
+    foto1: "foto1-ada1.jpg",
+    foto2: "foto2-ada1.jpg",
+    objetivo: "Crear una página web institucional integrando contenidos de otras materias del semestre (Proyecto PAEC). El sitio debía presentar información organizada con HTML semántico y estilos CSS aplicados.",
+    dificultad: "Coordinar el contenido interdisciplinario y estructurarlo de forma coherente en HTML fue el mayor desafío. Mantener un diseño consistente entre secciones con temas distintos también requirió planificación.",
+    aprendizaje: "Aprendí a aplicar HTML y CSS en un contexto real con información propia y significativa. La práctica de organizar contenido real en una estructura web consolidó el conocimiento teórico del submódulo.",
+    url: "#"
+  },
+  {
+    num: "ADA.02",
+    titulo: "Sitio Web Personal",
+    subtitulo: "Portfolio y presentación personal",
+    tags: ["html", "css", "design"],
+    foto1: "foto1-ada2.jpg",
+    foto2: "foto2-ada2.jpg",
+    objetivo: "Diseñar y desarrollar una página web personal que presente información propia: habilidades, intereses, datos de contacto y proyectos. El sitio debía reflejar identidad propia con diseño CSS personalizado.",
+    dificultad: "Definir una identidad visual propia sin caer en diseños genéricos fue complicado. Adaptar el CSS para que el sitio se viera bien tanto en escritorio como en móvil también fue un reto importante.",
+    aprendizaje: "Desarrollar algo personal hizo el proyecto más significativo. Aprendí a combinar HTML estructural con CSS expresivo para comunicar una identidad visual, no solo mostrar información.",
+    url: "#"
+  },
+  {
+    num: "ADA.03",
+    titulo: "Destinos Turísticos Mérida",
+    subtitulo: "Sitio informativo con galería",
+    tags: ["html", "css", "design"],
+    foto1: "foto1-ada3.jpg",
+    foto2: "foto2-ada3.jpg",
+    objetivo: "Construir un sitio web informativo sobre los principales atractivos turísticos de Mérida, Yucatán, incluyendo galería de imágenes, descripción de lugares y diseño responsivo orientado al visitante.",
+    dificultad: "Organizar la galería de imágenes con CSS para que se viera bien en distintos tamaños de pantalla fue el punto más complicado. La selección y optimización de imágenes también tomó tiempo extra.",
+    aprendizaje: "Aprendí a estructurar un sitio con múltiples secciones de forma clara y a trabajar con galerías de imágenes usando CSS Grid y Flexbox. El resultado fue uno de los proyectos más completos del semestre.",
+    url: "#"
+  },
+  {
+    num: "ADA.04",
+    titulo: "Sitio Web con Enfoque Social",
+    subtitulo: "Proyecto comunitario o social",
+    tags: ["html", "css", "js"],
+    foto1: "foto1-ada4.jpg",
+    foto2: "foto2-ada4.jpg",
+    objetivo: "Desarrollar un sitio web que abordara una problemática social o comunitaria relevante, presentando información, recursos y posibles soluciones con diseño web accesible e interactividad básica con JavaScript.",
+    dificultad: "Elegir una problemática relevante y comunicarla de forma clara y empática en formato web fue difícil. Integrar JavaScript para mejorar la experiencia sin romper el diseño también requirió varias iteraciones.",
+    aprendizaje: "Este proyecto enseñó que el diseño web tiene un impacto real más allá de lo técnico. Aprendí a pensar en el usuario final y a usar JavaScript no como adorno sino como herramienta que mejora la comunicación.",
+    url: "#"
+  }
+];
+
+/* ── MAPAS DE TAGS ── */
+const tagClass = { html:"tag-html", css:"tag-css", js:"tag-js", sql:"tag-sql", design:"tag-design" };
+const tagLabel = { html:"HTML", css:"CSS", js:"JS", sql:"SQL", design:"Diseño" };
+
+function tagsHtml(tags) {
+  return tags.map(t => `<span class="tag ${tagClass[t]}">${tagLabel[t]}</span>`).join("");
+}
+
+/* ── RENDER PRÁCTICAS ── */
+function renderPracticas() {
+  const grid = document.getElementById("practicas-grid");
+  practicas.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "practica-card fade-in";
+    card.style.transitionDelay = `${i * 0.05}s`;
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(this.closest('.practica-card'), 'practicas-grid')">
+        <span class="card-numero">${p.num}</span>
+        <div class="card-info">
+          <div class="card-titulo">${p.titulo}</div>
+          <div class="card-subtitulo">${p.subtitulo}</div>
+        </div>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-tags">
+        ${tagsHtml(p.tags)}
+        <a href="${p.url}" onclick="event.stopPropagation()" style="margin-left:auto; font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--dorado); text-decoration:none; padding:3px 10px; border:1px solid rgba(212,175,55,0.3); border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='rgba(212,175,55,0.08)'" onmouseout="this.style.background='transparent'">Ver práctica →</a>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="body-col">
+            <div>
+              <div class="body-label">🎯 Objetivo de la práctica</div>
+              <p class="body-text">${p.objetivo}</p>
+            </div>
+            <div>
+              <div class="body-label">📸 Evidencias fotográficas</div>
+              <div class="fotos-grid">
+                <div class="foto-slot"><img src="${p.foto1}" alt="Evidencia 1 — ${p.titulo}" loading="lazy"></div>
+                <div class="foto-slot"><img src="${p.foto2}" alt="Evidencia 2 — ${p.titulo}" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+          <div class="body-col">
+            <div>
+              <div class="body-label">⚠️ Dificultades encontradas</div>
+              <div class="reflexion-block">${p.dificultad}</div>
+            </div>
+          </div>
+          <div class="body-col">
+            <div>
+              <div class="body-label">💡 Aprendizajes y progreso técnico</div>
+              <div class="reflexion-block">${p.aprendizaje}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ── RENDER ADAs ── */
+function renderAdas() {
+  const grid = document.getElementById("adas-grid");
+  adas.forEach((a, i) => {
+    const card = document.createElement("div");
+    card.className = "ada-card fade-in";
+    card.style.transitionDelay = `${i * 0.07}s`;
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(this.closest('.ada-card'), 'adas-grid')">
+        <span class="card-numero">${a.num}</span>
+        <div class="card-info">
+          <div class="card-titulo">${a.titulo}</div>
+          <div class="card-subtitulo">${a.subtitulo}</div>
+        </div>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-tags">
+        ${tagsHtml(a.tags)}
+        <a href="${a.url}" onclick="event.stopPropagation()" style="margin-left:auto; font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--dorado); text-decoration:none; padding:3px 10px; border:1px solid rgba(212,175,55,0.3); border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='rgba(212,175,55,0.08)'" onmouseout="this.style.background='transparent'">Ver sitio →</a>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="body-col">
+            <div>
+              <div class="body-label">🎯 Objetivo del ADA</div>
+              <p class="body-text">${a.objetivo}</p>
+            </div>
+            <div>
+              <div class="body-label">📸 Evidencias fotográficas</div>
+              <div class="fotos-grid">
+                <div class="foto-slot"><img src="${a.foto1}" alt="Evidencia 1 — ${a.titulo}" loading="lazy"></div>
+                <div class="foto-slot"><img src="${a.foto2}" alt="Evidencia 2 — ${a.titulo}" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+          <div class="body-col">
+            <div>
+              <div class="body-label">⚠️ Dificultades encontradas</div>
+              <div class="reflexion-block">${a.dificultad}</div>
+            </div>
+          </div>
+          <div class="body-col">
+            <div>
+              <div class="body-label">💡 Aprendizajes y progreso técnico</div>
+              <div class="reflexion-block">${a.aprendizaje}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ── TOGGLE EXPANDIBLE ── */
+function toggleCard(card, gridId) {
+  const estaAbierta = card.classList.contains("abierta");
+  document.querySelectorAll(`#${gridId} .practica-card.abierta, #${gridId} .ada-card.abierta`)
+    .forEach(c => c.classList.remove("abierta"));
+  if (!estaAbierta) card.classList.add("abierta");
+}
+
+/* ── INTERSECTION OBSERVER (fade-in) ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.08 });
+
+/* ── INIT ── */
+renderPracticas();
+renderAdas();
+setTimeout(() => {
+  document.querySelectorAll(".fade-in").forEach(el => io.observe(el));
+}, 100);
+
+/* ── HERO BG SLIDER ── */
+(function() {
+  const slides = document.querySelectorAll('.hero-bg-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  let current  = 0;
+  let timer;
+
+  function irHeroSlideInternal(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  window.irHeroSlide = function(idx) {
+    clearInterval(timer);
+    irHeroSlideInternal(idx);
+    timer = setInterval(avanzar, 4000);
+  };
+
+  function avanzar() {
+    irHeroSlideInternal((current + 1) % slides.length);
+  }
+
+  timer = setInterval(avanzar, 4000);
+})();
+
+</script>
+</body>
+</html>
